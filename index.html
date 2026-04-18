@@ -1,0 +1,2320 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Merit It FC Kadro</title>
+  <style>
+    :root {
+      --bg: #06120c;
+      --panel: #0d1b14;
+      --panel-2: #13261c;
+      --field: #116232;
+      --line: rgba(244, 255, 246, 0.78);
+      --text: #f3fff6;
+      --muted: #a9c5b3;
+      --accent: #48d56f;
+      --yellow: #f7d75a;
+      --red: #f05d5d;
+      --blue: #4fa3ff;
+      --black: #111815;
+      --white: #f8fff9;
+      --shadow: 0 22px 60px rgba(0, 0, 0, 0.38);
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      background: var(--bg);
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        radial-gradient(circle at 18% 6%, rgba(72, 213, 111, 0.18), transparent 26rem),
+        radial-gradient(circle at 82% 8%, rgba(79, 163, 255, 0.16), transparent 24rem),
+        linear-gradient(180deg, #050f0b 0%, #0b1b14 48%, #06120c 100%);
+      background-size: 34px 34px, 34px 34px, auto, auto, auto;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    .splash {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(2, 10, 7, 0.88), rgba(5, 22, 28, 0.82)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1400 900'%3E%3Crect width='1400' height='900' fill='%2307130d'/%3E%3Cg fill='none' stroke='rgba(72,213,111,.24)' stroke-width='4'%3E%3Cpath d='M120 700h1160M220 610h960M320 520h760M420 430h560'/%3E%3Cpath d='M700 140v620M450 280h500v300H450z'/%3E%3C/g%3E%3Cg fill='none' stroke='rgba(79,163,255,.3)' stroke-width='2'%3E%3Cpath d='M230 230h180v80h170M1170 230H990v80H820M250 760h260v-90h170M1150 760H890v-90H720'/%3E%3Ccircle cx='410' cy='310' r='8' fill='rgba(79,163,255,.8)'/%3E%3Ccircle cx='990' cy='310' r='8' fill='rgba(79,163,255,.8)'/%3E%3Ccircle cx='510' cy='670' r='8' fill='rgba(72,213,111,.85)'/%3E%3Ccircle cx='890' cy='670' r='8' fill='rgba(72,213,111,.85)'/%3E%3C/g%3E%3Cpath d='M656 428h88l25 47-69 58-69-58z' fill='rgba(248,255,249,.9)'/%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+      transition: opacity 450ms ease, visibility 450ms ease;
+    }
+
+    .splash::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+      background-size: 52px 52px;
+      opacity: 0.32;
+    }
+
+    .splash::after {
+      content: "";
+      position: absolute;
+      inset: auto 8% 9%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(72, 213, 111, 0.8), rgba(79, 163, 255, 0.55), transparent);
+      box-shadow: 0 0 24px rgba(72, 213, 111, 0.34);
+    }
+
+    .splash.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-box {
+      position: relative;
+      z-index: 1;
+      width: min(720px, 100%);
+      text-align: center;
+      padding: 40px 26px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(3, 14, 10, 0.86), rgba(10, 28, 31, 0.72));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .crest {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 18px;
+      display: grid;
+      place-items: center;
+      border: 4px solid var(--accent);
+      border-radius: 8px;
+      color: #06120c;
+      font-size: 34px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #48d56f, #f8fff9);
+      box-shadow: 0 0 0 10px rgba(72, 213, 111, 0.12);
+    }
+
+    .splash-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .splash-tags span {
+      padding: 7px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius);
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.07);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .splash h1 {
+      margin: 0;
+      font-size: clamp(42px, 9vw, 86px);
+      line-height: 0.95;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      text-shadow: 0 0 34px rgba(72, 213, 111, 0.24);
+    }
+
+    .splash p {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.4;
+    }
+
+    .app {
+      width: min(1480px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 22px 0 34px;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      overflow-wrap: anywhere;
+    }
+
+    .brand h1 {
+      margin: 0 0 6px;
+      font-size: clamp(30px, 5vw, 52px);
+      line-height: 1;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      text-shadow: 0 0 26px rgba(72, 213, 111, 0.22);
+    }
+
+    .brand p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .top-actions {
+      display: none;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .is-admin-view .top-actions {
+      display: flex;
+    }
+
+    .btn {
+      min-height: 42px;
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      font-weight: 800;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .btn.primary {
+      color: #06120c;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn.primary:hover {
+      background: #65ec89;
+    }
+
+    .btn.danger {
+      background: rgba(240, 93, 93, 0.15);
+      border-color: rgba(240, 93, 93, 0.42);
+    }
+
+    .notice {
+      display: none;
+      margin: 0 0 16px;
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius);
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.06);
+      line-height: 1.45;
+    }
+
+    .notice.is-visible {
+      display: block;
+    }
+
+    .screen {
+      display: none;
+    }
+
+    .screen.is-active {
+      display: block;
+    }
+
+    .intro-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.65fr);
+      gap: 14px;
+      align-items: stretch;
+      margin-bottom: 14px;
+    }
+
+    .intro-copy,
+    .quick-guide {
+      padding: 18px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background:
+        linear-gradient(135deg, rgba(72, 213, 111, 0.09), rgba(79, 163, 255, 0.07)),
+        rgba(255, 255, 255, 0.055);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.18);
+    }
+
+    .intro-copy strong {
+      display: inline-flex;
+      margin-bottom: 8px;
+      color: var(--accent);
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .intro-copy h2 {
+      margin: 0 0 8px;
+      font-size: clamp(26px, 4vw, 42px);
+      line-height: 1;
+    }
+
+    .intro-copy p,
+    .quick-guide p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .quick-guide {
+      display: grid;
+      gap: 10px;
+    }
+
+    .guide-step {
+      display: grid;
+      grid-template-columns: 30px 1fr;
+      gap: 9px;
+      align-items: center;
+    }
+
+    .guide-step span {
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #06120c;
+      background: var(--accent);
+      font-weight: 900;
+    }
+
+    .match-head {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 12px;
+      align-items: stretch;
+      margin-bottom: 14px;
+    }
+
+    .team-card {
+      min-height: 86px;
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(72, 213, 111, 0.1), rgba(79, 163, 255, 0.08)),
+        rgba(16, 33, 24, 0.9);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.2);
+    }
+
+    .team-card h2 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 4vw, 34px);
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .team-card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .versus {
+      min-width: 74px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius);
+      color: #06120c;
+      background: linear-gradient(135deg, var(--yellow), var(--accent));
+      font-weight: 900;
+      font-size: 26px;
+    }
+
+    .tech-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0 0 14px;
+    }
+
+    .tech-pill {
+      min-height: 52px;
+      padding: 10px 12px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .tech-pill strong {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .tech-pill span {
+      display: block;
+      margin-top: 3px;
+      font-weight: 900;
+    }
+
+    .field-shell {
+      position: relative;
+      min-height: 560px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(72, 213, 111, 0.22);
+      background: var(--field);
+      box-shadow: var(--shadow);
+    }
+
+    .field-shell::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, transparent 0 49.6%, rgba(79, 163, 255, 0.28) 49.8% 50.2%, transparent 50.4%),
+        radial-gradient(circle at 50% 50%, transparent 0 94px, rgba(72, 213, 111, 0.18) 95px 97px, transparent 98px);
+      mix-blend-mode: screen;
+    }
+
+    .field {
+      position: relative;
+      min-height: 560px;
+      aspect-ratio: 16 / 9.6;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 0, 0, 0.11) 0 10%, rgba(255, 255, 255, 0.05) 10% 20%, rgba(0, 0, 0, 0.11) 20% 30%, rgba(255, 255, 255, 0.05) 30% 40%, rgba(0, 0, 0, 0.11) 40% 50%, rgba(255, 255, 255, 0.05) 50% 60%, rgba(0, 0, 0, 0.11) 60% 70%, rgba(255, 255, 255, 0.05) 70% 80%, rgba(0, 0, 0, 0.11) 80% 90%, rgba(255, 255, 255, 0.05) 90% 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 960'%3E%3Crect width='1600' height='960' fill='%23116132'/%3E%3Cg fill='none' stroke='rgba(244,255,246,0.76)' stroke-width='8'%3E%3Crect x='35' y='35' width='1530' height='890'/%3E%3Cline x1='800' y1='35' x2='800' y2='925'/%3E%3Ccircle cx='800' cy='480' r='116'/%3E%3Ccircle cx='800' cy='480' r='7' fill='rgba(244,255,246,0.76)'/%3E%3Crect x='35' y='300' width='165' height='360'/%3E%3Crect x='35' y='395' width='64' height='170'/%3E%3Ccircle cx='235' cy='480' r='7' fill='rgba(244,255,246,0.76)'/%3E%3Cpath d='M200 370a135 135 0 0 1 0 220'/%3E%3Crect x='1400' y='300' width='165' height='360'/%3E%3Crect x='1501' y='395' width='64' height='170'/%3E%3Ccircle cx='1365' cy='480' r='7' fill='rgba(244,255,246,0.76)'/%3E%3Cpath d='M1400 370a135 135 0 0 0 0 220'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 42px 42px, 42px 42px, cover, 100% 100%;
+      background-position: center;
+    }
+
+    .field::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), transparent 35%, rgba(0, 0, 0, 0.2));
+    }
+
+    .slot {
+      position: absolute;
+      z-index: 2;
+      width: 106px;
+      height: 90px;
+      padding: 8px;
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      grid-template-rows: 1fr auto;
+      column-gap: 7px;
+      align-items: center;
+      transform: translate(-50%, -50%);
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: var(--text);
+      background: rgba(7, 18, 12, 0.75);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.28);
+      text-align: center;
+      backdrop-filter: blur(8px);
+      transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
+      overflow: hidden;
+    }
+
+    .slot.is-clickable:hover {
+      transform: translate(-50%, -50%) translateY(-3px);
+      border-color: rgba(72, 213, 111, 0.78);
+      background: rgba(17, 45, 27, 0.92);
+    }
+
+    .slot.is-empty {
+      border-style: dashed;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .slot.is-keeper {
+      z-index: 4;
+      border-color: rgba(247, 215, 90, 0.55);
+    }
+
+    .slot .kit {
+      width: 32px;
+      height: 32px;
+      grid-row: 1 / 3;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      clip-path: polygon(18% 0, 36% 0, 43% 10%, 57% 10%, 64% 0, 82% 0, 100% 22%, 82% 38%, 82% 100%, 18% 100%, 18% 38%, 0 22%);
+      color: #06120c;
+      font-size: 12px;
+      font-weight: 900;
+      background: var(--white);
+      border: 2px solid rgba(0, 0, 0, 0.18);
+    }
+
+    .slot .name {
+      display: block;
+      min-height: 0;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.15;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      overflow-wrap: anywhere;
+      text-align: left;
+    }
+
+    .slot.is-long .name {
+      font-size: 12px;
+    }
+
+    .slot.is-very-long .name {
+      font-size: 11px;
+      line-height: 1.1;
+    }
+
+    .slot .role {
+      display: block;
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 11px;
+      text-align: left;
+    }
+
+    .admin-layout {
+      display: grid;
+      grid-template-columns: minmax(330px, 380px) minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+    }
+
+    .admin-sidebar {
+      display: grid;
+      gap: 16px;
+    }
+
+    .panel {
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(135deg, rgba(72, 213, 111, 0.065), rgba(79, 163, 255, 0.055)),
+        rgba(13, 27, 20, 0.94);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
+    }
+
+    .panel + .panel {
+      margin-top: 0;
+    }
+
+    .panel h2 {
+      margin: 0 0 12px;
+      font-size: 19px;
+      letter-spacing: 0;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 11px;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.3;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      min-height: 42px;
+      padding: 10px 11px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text);
+      outline: none;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    select option {
+      color: #06120c;
+      background: #f8fff9;
+    }
+
+    #homeColorInput,
+    #awayColorInput {
+      display: none;
+    }
+
+    textarea {
+      min-height: 104px;
+      resize: vertical;
+      line-height: 1.45;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: rgba(72, 213, 111, 0.8);
+      box-shadow: 0 0 0 3px rgba(72, 213, 111, 0.14);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .kit-picker {
+      display: none;
+      grid-template-columns: repeat(4, 64px);
+      justify-content: start;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(3, 15, 8, 0.62);
+    }
+
+    .kit-picker.is-open {
+      display: grid;
+    }
+
+    .kit-preview {
+      width: 96px;
+      min-height: 74px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .kit-choice {
+      width: 64px;
+      min-height: 64px;
+      display: grid;
+      place-items: center;
+      padding: 6px;
+      border-radius: var(--radius);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: center;
+    }
+
+    .kit-choice.is-active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(72, 213, 111, 0.14);
+    }
+
+    .kit-icon {
+      width: 42px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      clip-path: polygon(18% 0, 36% 0, 43% 10%, 57% 10%, 64% 0, 82% 0, 100% 22%, 82% 38%, 82% 100%, 18% 100%, 18% 38%, 0 22%);
+      color: #06120c;
+      font-size: 11px;
+      font-weight: 900;
+      border: 1px solid rgba(0, 0, 0, 0.22);
+    }
+
+    .kit-preview .kit-icon {
+      width: 54px;
+      height: 58px;
+    }
+
+    .team-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .roster {
+      min-height: 160px;
+      padding: 10px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .roster h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      min-height: 34px;
+      padding: 7px 10px;
+      border-radius: var(--radius);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      font-weight: 700;
+      text-align: left;
+    }
+
+    .chip.is-selected {
+      color: #06120c;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .chip.is-placed {
+      opacity: 0.55;
+    }
+
+    .chip small {
+      display: block;
+      margin-top: 2px;
+      font-weight: 400;
+      color: inherit;
+    }
+
+    .hint {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .status {
+      min-height: 22px;
+      margin: 10px 0 0;
+      color: var(--accent);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .community {
+      display: grid;
+      grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+      align-items: start;
+    }
+
+    .candidate-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .candidate {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 12px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background:
+        linear-gradient(135deg, rgba(72, 213, 111, 0.045), rgba(79, 163, 255, 0.04)),
+        rgba(255, 255, 255, 0.06);
+    }
+
+    .candidate.is-leading {
+      border-color: rgba(72, 213, 111, 0.65);
+      box-shadow: 0 0 0 3px rgba(72, 213, 111, 0.1);
+    }
+
+    .candidate h3 {
+      margin: 0 0 5px;
+      font-size: 16px;
+    }
+
+    .candidate p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .vote-count {
+      min-width: 62px;
+      padding: 9px 10px;
+      border-radius: var(--radius);
+      color: #06120c;
+      background: var(--accent);
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .community .panel h2 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .community .panel h2::after {
+      content: "";
+      height: 2px;
+      flex: 1;
+      background: linear-gradient(90deg, rgba(72, 213, 111, 0.65), transparent);
+    }
+
+    .mini-field {
+      min-height: 620px;
+      margin-top: 12px;
+      overflow: visible;
+    }
+
+    .mini-field .field {
+      min-height: 620px;
+    }
+
+    .mini-field .slot {
+      width: 98px;
+      height: 84px;
+      grid-template-columns: 30px 1fr;
+      column-gap: 6px;
+    }
+
+    .builder {
+      display: none;
+      margin-top: 12px;
+    }
+
+    .builder.is-open {
+      display: block;
+    }
+
+    .builder .team-list {
+      margin-bottom: 12px;
+    }
+
+    .kit-section {
+      display: grid;
+      gap: 14px;
+      padding: 14px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.045);
+    }
+
+    .kit-section-title {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .kit-row {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    .kit-row label {
+      gap: 9px;
+    }
+
+    .admin-pitch {
+      position: sticky;
+      top: 14px;
+    }
+
+    .admin-pitch .field-shell,
+    .admin-pitch .field {
+      min-height: 660px;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      place-items: center;
+      padding: 18px;
+      background: rgba(0, 0, 0, 0.62);
+    }
+
+    .modal.is-open {
+      display: grid;
+    }
+
+    .dialog {
+      width: min(430px, 100%);
+      padding: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius);
+      background: #102118;
+      box-shadow: var(--shadow);
+    }
+
+    .dialog h2 {
+      margin: 0 0 12px;
+      font-size: 22px;
+    }
+
+    .dialog-actions,
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .dialog-actions {
+      justify-content: flex-end;
+    }
+
+    @media (max-width: 980px) {
+      .admin-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .admin-pitch {
+        position: static;
+      }
+
+      .match-head {
+        grid-template-columns: 1fr;
+      }
+
+      .versus {
+        min-height: 54px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .app {
+        width: min(100% - 18px, 1240px);
+        padding-top: 16px;
+      }
+
+      .topbar {
+        grid-template-columns: 1fr;
+      }
+
+      .top-actions {
+        justify-content: flex-start;
+      }
+
+      .field-shell,
+      .field {
+        min-height: 680px;
+      }
+
+      .field {
+        aspect-ratio: 9 / 14;
+      }
+
+      .slot {
+        width: 88px;
+        height: 80px;
+        grid-template-columns: 28px 1fr;
+        column-gap: 5px;
+        padding: 6px 5px;
+      }
+
+      .slot .kit {
+        width: 27px;
+        height: 27px;
+        margin-bottom: 4px;
+      }
+
+      .slot .name {
+        font-size: 11px;
+      }
+
+      .slot .role {
+        font-size: 11px;
+      }
+
+      .team-list,
+      .two-col,
+      .kit-row,
+      .tech-strip,
+      .intro-panel,
+      .community {
+        grid-template-columns: 1fr;
+      }
+
+      .kit-picker {
+        grid-template-columns: repeat(4, 56px);
+      }
+
+      .kit-choice {
+        width: 56px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="splash" id="splash" aria-label="Merit It FC karşılama ekranı">
+    <div class="splash-box">
+      <div class="crest">IT</div>
+      <h1>Merit It FC</h1>
+      <p>Bilgi işlem sahaya bağlanıyor</p>
+      <div class="splash-tags">
+        <span>BT Operasyon</span>
+        <span>Kadro Merkezi</span>
+        <span>Saha Bağlantısı</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Merit It FC</h1>
+        <p id="subtitle">Haftalık halı saha kadrosu</p>
+      </div>
+      <div class="top-actions">
+        <button class="btn" id="adminOpenButton" type="button">Admin Girişi</button>
+        <button class="btn" id="visitorButton" type="button">Ana Menü</button>
+      </div>
+    </header>
+
+    <p class="notice" id="emptyNotice">Henüz yayınlanmış kadro yok. Admin girişi ile kadro oluşturup yayınlayabilirsiniz.</p>
+
+    <section class="screen is-active" id="visitorScreen">
+      <div class="intro-panel">
+        <div class="intro-copy">
+          <strong>Merit IT FC Kadro Merkezi</strong>
+          <h2>Haftanın dizilişi sahada.</h2>
+          <p>Admin kadroyu yayınlar, oyuncular alternatif kadro kurar, ekip oylamayla karar verir. Maça 1 saat kala en çok oy alan kadro haftanın kadrosu olur.</p>
+        </div>
+        <div class="quick-guide">
+          <div class="guide-step"><span>1</span><p>PIN ile kimliğini doğrula.</p></div>
+          <div class="guide-step"><span>2</span><p>Alternatif kadro oluştur veya oy ver.</p></div>
+          <div class="guide-step"><span>3</span><p>Maç saatinden önce sonucu takip et.</p></div>
+        </div>
+      </div>
+
+      <div class="tech-strip">
+        <div class="tech-pill">
+          <strong>Sistem</strong>
+          <span>Kadro yayında</span>
+        </div>
+        <div class="tech-pill">
+          <strong>Mod</strong>
+          <span>Halı saha operasyonu</span>
+        </div>
+        <div class="tech-pill">
+          <strong>Kulüp</strong>
+          <span>Merit IT FC</span>
+        </div>
+        <div class="tech-pill">
+          <strong>Yayın</strong>
+          <span id="publishedTimeView">-</span>
+        </div>
+      </div>
+
+      <div class="match-head">
+        <div class="team-card">
+          <h2 id="homeNameView">Merit It FC</h2>
+          <p id="homeInfoView">Ev sahibi</p>
+        </div>
+        <div class="versus">VS</div>
+        <div class="team-card">
+          <h2 id="awayNameView">Rakip Takım</h2>
+          <p id="awayInfoView">Deplasman</p>
+        </div>
+      </div>
+
+      <div class="field-shell">
+        <div class="field" id="visitorField"></div>
+      </div>
+
+      <p class="hint" id="noteView"></p>
+
+      <section class="community">
+        <div class="panel">
+          <h2>Alternatif Kadrolar ve Oylama</h2>
+          <p class="hint" id="voteInfoView">GitHub demo modunda veriler bu tarayıcıda saklanır. Hosting açılınca ortak oylama tekrar aktif edilecek.</p>
+          <div class="form-grid">
+            <label>
+              Oy Veren İsim Soyisim
+              <input id="voterNameInput" maxlength="48" autocomplete="off">
+            </label>
+            <label>
+              Oyuncu PIN
+              <input id="voterPinInput" maxlength="8" inputmode="numeric" autocomplete="off">
+            </label>
+          </div>
+          <div class="candidate-list" id="candidateList"></div>
+          <p class="status" id="voteStatus" aria-live="polite"></p>
+        </div>
+
+        <div class="panel">
+          <h2>Alternatif Kadro Oluştur</h2>
+          <p class="hint">Adminin eklediği oyunculardan kendi dizilişinizi oluşturup oylamaya sunabilirsiniz.</p>
+          <div class="form-grid">
+            <label>
+              İsim Soyisim
+              <input id="creatorNameInput" maxlength="48" autocomplete="off">
+            </label>
+            <label>
+              Oyuncu PIN
+              <input id="creatorPinInput" maxlength="8" inputmode="numeric" autocomplete="off">
+            </label>
+          </div>
+          <div class="actions">
+            <button class="btn" id="openBuilderButton" type="button">Kadro Oluştur</button>
+            <button class="btn primary" id="submitAlternativeButton" type="button">Oylamaya Sun</button>
+          </div>
+          <div class="builder" id="alternativeBuilder">
+            <div class="team-list">
+              <div class="roster">
+                <h3 id="draftHomeTitle">Oyuncu Havuzu</h3>
+                <div class="chips" id="draftHomeRoster"></div>
+              </div>
+            </div>
+            <div class="field-shell mini-field">
+              <div class="field" id="draftField"></div>
+            </div>
+          </div>
+          <p class="status" id="alternativeStatus" aria-live="polite"></p>
+        </div>
+      </section>
+    </section>
+
+    <section class="screen" id="adminScreen">
+      <div class="admin-layout">
+        <aside class="admin-sidebar">
+          <section class="panel">
+            <h2>Maç ve Kadro</h2>
+            <div class="form-grid">
+              <div class="two-col">
+                <label>
+                  Takım 1
+                  <input id="homeNameInput" maxlength="28" autocomplete="off">
+                </label>
+                <label>
+                  Takım 2
+                  <input id="awayNameInput" maxlength="28" autocomplete="off">
+                </label>
+              </div>
+              <div class="kit-section">
+                <p class="kit-section-title">Forma Seçimi</p>
+                <div class="kit-row">
+                  <label>
+                    Takım 1
+                    <select id="homeColorInput"></select>
+                    <button class="kit-preview" id="homeKitToggle" type="button" aria-label="Takım 1 formasını seç"></button>
+                  </label>
+                  <div class="kit-picker" id="homeKitPicker"></div>
+                </div>
+                <div class="kit-row">
+                  <label>
+                    Takım 2
+                    <select id="awayColorInput"></select>
+                    <button class="kit-preview" id="awayKitToggle" type="button" aria-label="Takım 2 formasını seç"></button>
+                  </label>
+                  <div class="kit-picker" id="awayKitPicker"></div>
+                </div>
+              </div>
+              <div class="two-col">
+                <label>
+                  Maç Tipi
+                  <select id="matchTypeInput">
+                    <option value="6">6'ya 6</option>
+                    <option value="7">7'ye 7</option>
+                  </select>
+                </label>
+                <label>
+                  Otomatik Diziliş
+                  <select id="formationInput"></select>
+                </label>
+              </div>
+              <label>
+                Maç Tarihi ve Saati
+                <input id="matchStartInput" type="datetime-local">
+              </label>
+              <label>
+                Maç Notu
+                <textarea id="noteInput" maxlength="220" placeholder="Saat, saha, özel notlar..."></textarea>
+              </label>
+              <label>
+                Oyuncuları Toplu Gir
+                <textarea id="bulkPlayersInput" placeholder="Her satıra oyuncu adı yazın. İsterseniz PIN ekleyin: Ahmet Yılmaz | 4821"></textarea>
+              </label>
+            </div>
+            <div class="actions">
+              <button class="btn primary" id="createPlayersButton" type="button">Oyuncuları Oluştur</button>
+              <button class="btn" id="autoSplitButton" type="button">Otomatik Böl</button>
+              <button class="btn danger" id="clearPitchButton" type="button">Sahayı Temizle</button>
+            </div>
+            <p class="status" id="statusMessage" aria-live="polite"></p>
+          </section>
+
+          <section class="panel">
+            <h2>Oyuncu Seç</h2>
+            <p class="hint">Önce oyuncu adına, sonra sahadaki boş pozisyona tıklayın. Dolu pozisyona tıklarsanız oyuncu sahadan çıkar.</p>
+            <div class="team-list">
+              <div class="roster">
+                <h3 id="homeRosterTitle">Oyuncu Havuzu</h3>
+                <div class="chips" id="homeRoster"></div>
+              </div>
+            </div>
+          </section>
+        </aside>
+
+        <section class="admin-pitch">
+          <div class="match-head">
+            <div class="team-card">
+              <h2 id="adminHomeView">Merit It FC</h2>
+              <p>Sol yarı</p>
+            </div>
+            <div class="versus">VS</div>
+            <div class="team-card">
+              <h2 id="adminAwayView">Rakip Takım</h2>
+              <p>Sağ yarı</p>
+            </div>
+          </div>
+          <div class="field-shell">
+            <div class="field" id="adminField"></div>
+          </div>
+          <div class="actions">
+            <button class="btn primary" id="publishButton" type="button">Kaydet ve Yayınla</button>
+            <button class="btn" id="loadPublishedButton" type="button">Yayınlanan Kadroyu Yükle</button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="dialog">
+      <h2 id="loginTitle">Admin Girişi</h2>
+      <div class="form-grid">
+        <label>
+          Kullanıcı Adı
+          <input id="usernameInput" autocomplete="off">
+        </label>
+        <label>
+          Şifre
+          <input id="passwordInput" type="password" autocomplete="current-password" placeholder="Şifre">
+        </label>
+      </div>
+      <p class="hint">Tek dosyalık statik sitede bu giriş gerçek güvenlik sağlamaz; sadece paneli gizler.</p>
+      <div class="dialog-actions">
+        <button class="btn" id="cancelLoginButton" type="button">Vazgeç</button>
+        <button class="btn primary" id="loginButton" type="button">Giriş Yap</button>
+      </div>
+      <p class="status" id="loginStatus"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = "merit-it-fc-published-lineup-v2";
+      var ALT_STORAGE_KEY = "merit-it-fc-alternatives-v1";
+      var VOTE_STORAGE_KEY = "merit-it-fc-votes-v1";
+      var ADMIN_USER = "mevdudi.adiguzel";
+      var ADMIN_PASSWORD = "123";
+      var isAdmin = new URLSearchParams(window.location.search).get("admin") === "1";
+      var selected = null;
+      var selectedDraft = null;
+      var draft = null;
+      var alternatives = [];
+      var votes = [];
+
+      var colors = {
+        merit: { label: "Merit Yeşil", short: "MFC", hint: "Yeşil beyaz", bg: "linear-gradient(90deg, #48d56f 0 50%, #f8fff9 50% 100%)", text: "#06120c" },
+        gs: { label: "Sarı Kırmızı", short: "SK", hint: "Galatasaray tarzı", bg: "linear-gradient(90deg, #f6c33b 0 50%, #b7182f 50% 100%)", text: "#06120c" },
+        fb: { label: "Sarı Lacivert", short: "SL", hint: "Fenerbahçe tarzı", bg: "linear-gradient(90deg, #ffd33d 0 50%, #163a73 50% 100%)", text: "#06120c" },
+        bjk: { label: "Siyah Beyaz", short: "SB", hint: "Beşiktaş tarzı", bg: "linear-gradient(90deg, #f8fff9 0 50%, #111815 50% 100%)", text: "#06120c" },
+        ts: { label: "Bordo Mavi", short: "BM", hint: "Trabzon tarzı", bg: "linear-gradient(90deg, #7a1730 0 50%, #56a7d8 50% 100%)", text: "#ffffff" },
+        bs: { label: "Yeşil Beyaz", short: "YB", hint: "Bursa tarzı", bg: "linear-gradient(90deg, #159447 0 50%, #f8fff9 50% 100%)", text: "#06120c" },
+        orange: { label: "Turuncu Lacivert", short: "TL", hint: "Başakşehir tarzı", bg: "linear-gradient(90deg, #f07a24 0 50%, #17386f 50% 100%)", text: "#ffffff" },
+        redblack: { label: "Kırmızı Siyah", short: "KS", hint: "Gaziantep tarzı", bg: "linear-gradient(90deg, #e03131 0 50%, #111815 50% 100%)", text: "#ffffff" }
+      };
+
+      var formationSets = {
+        "6": {
+          "2-2-1": {
+            label: "2-2-1",
+            home: [
+              { role: "KL", x: 12, y: 50 },
+              { role: "DEF", x: 19, y: 31 },
+              { role: "DEF", x: 19, y: 69 },
+              { role: "ORT", x: 33, y: 31 },
+              { role: "ORT", x: 33, y: 69 },
+              { role: "FOR", x: 45, y: 50 }
+            ]
+          },
+          "1-3-1": {
+            label: "1-3-1",
+            home: [
+              { role: "KL", x: 12, y: 50 },
+              { role: "DEF", x: 20, y: 50 },
+              { role: "KAN", x: 34, y: 22 },
+              { role: "ORT", x: 34, y: 50 },
+              { role: "KAN", x: 34, y: 78 },
+              { role: "FOR", x: 45, y: 50 }
+            ]
+          },
+          "2-1-2": {
+            label: "2-1-2",
+            home: [
+              { role: "KL", x: 12, y: 50 },
+              { role: "DEF", x: 19, y: 30 },
+              { role: "DEF", x: 19, y: 70 },
+              { role: "ORT", x: 32, y: 50 },
+              { role: "FOR", x: 44, y: 33 },
+              { role: "FOR", x: 44, y: 67 }
+            ]
+          },
+          "3-1-1": {
+            label: "3-1-1",
+            home: [
+              { role: "KL", x: 12, y: 50 },
+              { role: "DEF", x: 20, y: 24 },
+              { role: "DEF", x: 20, y: 50 },
+              { role: "DEF", x: 20, y: 76 },
+              { role: "ORT", x: 34, y: 50 },
+              { role: "FOR", x: 45, y: 50 }
+            ]
+          }
+        },
+        "7": {
+          "2-3-1": {
+            label: "2-3-1",
+            home: [
+              { role: "KL", x: 12, y: 50 },
+              { role: "DEF", x: 19, y: 31 },
+              { role: "DEF", x: 19, y: 69 },
+              { role: "KAN", x: 33, y: 20 },
+              { role: "ORT", x: 33, y: 50 },
+              { role: "KAN", x: 33, y: 80 },
+              { role: "FOR", x: 45, y: 50 }
+            ]
+          },
+          "3-2-1": {
+            label: "3-2-1",
+            home: [
+              { role: "KL", x: 12, y: 50 },
+              { role: "DEF", x: 19, y: 23 },
+              { role: "DEF", x: 19, y: 50 },
+              { role: "DEF", x: 19, y: 77 },
+              { role: "ORT", x: 34, y: 34 },
+              { role: "ORT", x: 34, y: 66 },
+              { role: "FOR", x: 45, y: 50 }
+            ]
+          },
+          "2-2-2": {
+            label: "2-2-2",
+            home: [
+              { role: "KL", x: 12, y: 50 },
+              { role: "DEF", x: 19, y: 30 },
+              { role: "DEF", x: 19, y: 70 },
+              { role: "ORT", x: 33, y: 30 },
+              { role: "ORT", x: 33, y: 70 },
+              { role: "FOR", x: 45, y: 34 },
+              { role: "FOR", x: 45, y: 66 }
+            ]
+          },
+          "1-4-1": {
+            label: "1-4-1",
+            home: [
+              { role: "KL", x: 12, y: 50 },
+              { role: "DEF", x: 19, y: 50 },
+              { role: "KAN", x: 33, y: 18 },
+              { role: "ORT", x: 33, y: 39 },
+              { role: "ORT", x: 33, y: 61 },
+              { role: "KAN", x: 33, y: 82 },
+              { role: "FOR", x: 45, y: 50 }
+            ]
+          }
+        }
+      };
+
+      var state = defaultState();
+
+      var splash = document.getElementById("splash");
+      var subtitle = document.getElementById("subtitle");
+      var emptyNotice = document.getElementById("emptyNotice");
+      var visitorScreen = document.getElementById("visitorScreen");
+      var adminScreen = document.getElementById("adminScreen");
+      var visitorField = document.getElementById("visitorField");
+      var adminField = document.getElementById("adminField");
+      var adminOpenButton = document.getElementById("adminOpenButton");
+      var visitorButton = document.getElementById("visitorButton");
+      var loginModal = document.getElementById("loginModal");
+      var usernameInput = document.getElementById("usernameInput");
+      var passwordInput = document.getElementById("passwordInput");
+      var loginButton = document.getElementById("loginButton");
+      var cancelLoginButton = document.getElementById("cancelLoginButton");
+      var loginStatus = document.getElementById("loginStatus");
+      var homeNameInput = document.getElementById("homeNameInput");
+      var awayNameInput = document.getElementById("awayNameInput");
+      var homeColorInput = document.getElementById("homeColorInput");
+      var awayColorInput = document.getElementById("awayColorInput");
+      var homeKitToggle = document.getElementById("homeKitToggle");
+      var awayKitToggle = document.getElementById("awayKitToggle");
+      var homeKitPicker = document.getElementById("homeKitPicker");
+      var awayKitPicker = document.getElementById("awayKitPicker");
+      var matchTypeInput = document.getElementById("matchTypeInput");
+      var formationInput = document.getElementById("formationInput");
+      var matchStartInput = document.getElementById("matchStartInput");
+      var noteInput = document.getElementById("noteInput");
+      var bulkPlayersInput = document.getElementById("bulkPlayersInput");
+      var createPlayersButton = document.getElementById("createPlayersButton");
+      var autoSplitButton = document.getElementById("autoSplitButton");
+      var clearPitchButton = document.getElementById("clearPitchButton");
+      var publishButton = document.getElementById("publishButton");
+      var loadPublishedButton = document.getElementById("loadPublishedButton");
+      var statusMessage = document.getElementById("statusMessage");
+      var homeRoster = document.getElementById("homeRoster");
+      var homeRosterTitle = document.getElementById("homeRosterTitle");
+      var homeNameView = document.getElementById("homeNameView");
+      var awayNameView = document.getElementById("awayNameView");
+      var homeInfoView = document.getElementById("homeInfoView");
+      var awayInfoView = document.getElementById("awayInfoView");
+      var adminHomeView = document.getElementById("adminHomeView");
+      var adminAwayView = document.getElementById("adminAwayView");
+      var publishedTimeView = document.getElementById("publishedTimeView");
+      var noteView = document.getElementById("noteView");
+      var voterNameInput = document.getElementById("voterNameInput");
+      var voterPinInput = document.getElementById("voterPinInput");
+      var candidateList = document.getElementById("candidateList");
+      var voteInfoView = document.getElementById("voteInfoView");
+      var voteStatus = document.getElementById("voteStatus");
+      var creatorNameInput = document.getElementById("creatorNameInput");
+      var creatorPinInput = document.getElementById("creatorPinInput");
+      var openBuilderButton = document.getElementById("openBuilderButton");
+      var submitAlternativeButton = document.getElementById("submitAlternativeButton");
+      var alternativeBuilder = document.getElementById("alternativeBuilder");
+      var draftHomeRoster = document.getElementById("draftHomeRoster");
+      var draftHomeTitle = document.getElementById("draftHomeTitle");
+      var draftField = document.getElementById("draftField");
+      var alternativeStatus = document.getElementById("alternativeStatus");
+
+      function defaultState() {
+        return {
+          homeName: "Merit It FC",
+          awayName: "Rakip Takım",
+          homeColor: "merit",
+          awayColor: "gs",
+          matchType: "6",
+          formation: "2-2-1",
+          note: "Maç saati ve saha bilgisi burada görünür.",
+          matchStartAt: "",
+          players: [],
+          slots: { home: [], away: [] },
+          publishedAt: null
+        };
+      }
+
+      function clone(value) {
+        return JSON.parse(JSON.stringify(value));
+      }
+
+      function savePublished() {
+        state.publishedAt = new Date().toISOString();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      function loadPublishedLocal() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (error) {
+          return null;
+        }
+      }
+
+      function saveCommunityLocal() {
+        localStorage.setItem(ALT_STORAGE_KEY, JSON.stringify(alternatives));
+        localStorage.setItem(VOTE_STORAGE_KEY, JSON.stringify(votes));
+      }
+
+      function loadCommunityLocal() {
+        try {
+          alternatives = JSON.parse(localStorage.getItem(ALT_STORAGE_KEY) || "[]");
+        } catch (error) {
+          alternatives = [];
+        }
+        try {
+          votes = JSON.parse(localStorage.getItem(VOTE_STORAGE_KEY) || "[]");
+        } catch (error) {
+          votes = [];
+        }
+      }
+
+      function normalize(data) {
+        var base = defaultState();
+        var clean = data || {};
+        base.homeName = String(clean.homeName || base.homeName).slice(0, 28);
+        base.awayName = String(clean.awayName || base.awayName).slice(0, 28);
+        base.homeColor = colors[clean.homeColor] ? clean.homeColor : base.homeColor;
+        base.awayColor = colors[clean.awayColor] ? clean.awayColor : base.awayColor;
+        base.matchType = formationSets[String(clean.matchType)] ? String(clean.matchType) : base.matchType;
+        base.formation = formationSets[base.matchType][clean.formation] ? clean.formation : Object.keys(formationSets[base.matchType])[0];
+        base.note = String(clean.note || "").slice(0, 220);
+        base.matchStartAt = String(clean.matchStartAt || "").slice(0, 40);
+        base.players = Array.isArray(clean.players) ? clean.players.map(function (player, index) {
+          return {
+            id: player.id || "p" + index + "-" + Date.now(),
+            name: String(player.name || "Oyuncu").slice(0, 32),
+            pin: String(player.pin || "").slice(0, 8),
+            team: player.team === "away" ? "away" : "home"
+          };
+        }).slice(0, Number(base.matchType) * 2) : [];
+        base.slots = {
+          home: normalizeSlots(clean.slots && clean.slots.home, Number(base.matchType)),
+          away: normalizeSlots(clean.slots && clean.slots.away, Number(base.matchType))
+        };
+        base.publishedAt = clean.publishedAt || null;
+        return base;
+      }
+
+      function normalizeSlots(slots, count) {
+        var result = Array.isArray(slots) ? slots.slice(0, count) : [];
+        while (result.length < count) result.push(null);
+        return result.map(function (item) {
+          return item || null;
+        });
+      }
+
+      function populateColorSelects() {
+        Object.keys(colors).forEach(function (key) {
+          var option1 = document.createElement("option");
+          var option2 = document.createElement("option");
+          option1.value = key;
+          option2.value = key;
+          option1.textContent = colors[key].label;
+          option2.textContent = colors[key].label;
+          homeColorInput.appendChild(option1);
+          awayColorInput.appendChild(option2);
+        });
+        renderKitPickers();
+      }
+
+      function renderKitPickers() {
+        renderKitToggle(homeKitToggle, state.homeColor);
+        renderKitToggle(awayKitToggle, state.awayColor);
+        renderKitPicker(homeKitPicker, "home");
+        renderKitPicker(awayKitPicker, "away");
+      }
+
+      function renderKitToggle(button, key) {
+        var kit = colors[key];
+        button.innerHTML = '<span class="kit-icon" style="background:' + kit.bg + ';color:' + kit.text + '"></span>';
+        button.title = kit.label;
+      }
+
+      function renderKitPicker(container, team) {
+        container.innerHTML = "";
+        var active = team === "home" ? state.homeColor : state.awayColor;
+        Object.keys(colors).forEach(function (key) {
+          var kit = colors[key];
+          var button = document.createElement("button");
+          button.type = "button";
+          button.className = "kit-choice";
+          button.title = kit.label;
+          button.setAttribute("aria-label", kit.label);
+          if (active === key) button.classList.add("is-active");
+          button.innerHTML = '<span class="kit-icon" style="background:' + kit.bg + ';color:' + kit.text + '"></span>';
+          button.addEventListener("click", function () {
+            if (team === "home") {
+              state.homeColor = key;
+              homeColorInput.value = key;
+              homeKitPicker.classList.remove("is-open");
+            } else {
+              state.awayColor = key;
+              awayColorInput.value = key;
+              awayKitPicker.classList.remove("is-open");
+            }
+            renderAdmin();
+          });
+          container.appendChild(button);
+        });
+      }
+
+      function fillFormationOptions() {
+        var available = formationSets[state.matchType];
+        formationInput.innerHTML = "";
+        Object.keys(available).forEach(function (key) {
+          var option = document.createElement("option");
+          option.value = key;
+          option.textContent = available[key].label;
+          formationInput.appendChild(option);
+        });
+        if (!available[state.formation]) {
+          state.formation = Object.keys(available)[0];
+        }
+        formationInput.value = state.formation;
+      }
+
+      function syncForm() {
+        homeNameInput.value = state.homeName;
+        awayNameInput.value = state.awayName;
+        homeColorInput.value = state.homeColor;
+        awayColorInput.value = state.awayColor;
+        matchTypeInput.value = state.matchType;
+        fillFormationOptions();
+        renderKitPickers();
+        matchStartInput.value = state.matchStartAt || "";
+        noteInput.value = state.note;
+      }
+
+      function syncFromForm() {
+        var previousType = state.matchType;
+        state.homeName = homeNameInput.value || "Merit It FC";
+        state.awayName = awayNameInput.value || "Rakip Takım";
+        state.homeColor = homeColorInput.value;
+        state.awayColor = awayColorInput.value;
+        state.matchType = matchTypeInput.value;
+        if (previousType !== state.matchType) {
+          resizeForMatchType();
+          fillFormationOptions();
+        }
+        state.formation = formationInput.value;
+        state.matchStartAt = matchStartInput.value;
+        state.note = noteInput.value;
+      }
+
+      function resizeForMatchType() {
+        var maxPlayers = Number(state.matchType) * 2;
+        state.players = state.players.slice(0, maxPlayers);
+        state.slots.home = normalizeSlots(state.slots.home, Number(state.matchType));
+        state.slots.away = normalizeSlots(state.slots.away, Number(state.matchType));
+        removeInvalidSlotPlayers();
+      }
+
+      function removeInvalidSlotPlayers() {
+        var ids = state.players.map(function (player) { return player.id; });
+        ["home", "away"].forEach(function (team) {
+          state.slots[team] = state.slots[team].map(function (id) {
+            return ids.indexOf(id) === -1 ? null : id;
+          });
+        });
+      }
+
+      function buildPlayersFromBulk() {
+        syncFromForm();
+        var entries = bulkPlayersInput.value
+          .split(/\r?\n/)
+          .map(parsePlayerLine)
+          .filter(function (entry) { return entry.name; });
+        var maxPlayers = Number(state.matchType) * 2;
+
+        if (entries.length > maxPlayers) {
+          entries = entries.slice(0, maxPlayers);
+          statusMessage.textContent = "Fazla isimler alınmadı. Bu maç tipi için en fazla " + maxPlayers + " oyuncu var.";
+        } else {
+          statusMessage.textContent = entries.length + " oyuncu oluşturuldu. PIN yazmayanlara otomatik PIN verildi.";
+        }
+
+        state.players = entries.map(function (entry, index) {
+          return {
+            id: "p" + Date.now() + "-" + index,
+            name: entry.name.slice(0, 32),
+            pin: entry.pin || createPin(index),
+            team: index % 2 === 0 ? "home" : "away"
+          };
+        });
+        clearPitch(false);
+        renderAdmin();
+      }
+
+      function parsePlayerLine(line) {
+        var parts = String(line || "").split("|");
+        return {
+          name: String(parts[0] || "").trim(),
+          pin: String(parts[1] || "").replace(/\D/g, "").slice(0, 8)
+        };
+      }
+
+      function createPin(index) {
+        return String(1000 + ((index * 137 + Date.now()) % 9000)).slice(0, 4);
+      }
+
+      function autoSplit() {
+        syncFromForm();
+        state.players.forEach(function (player, index) {
+          player.team = index % 2 === 0 ? "home" : "away";
+        });
+        clearPitch(false);
+        placeTeamAutomatically("home");
+        placeTeamAutomatically("away");
+        selected = null;
+        statusMessage.textContent = "Oyuncular iki takıma bölündü ve otomatik yerleşti.";
+        renderAdmin();
+      }
+
+      function placeTeamAutomatically(team) {
+        var teamPlayers = state.players.filter(function (player) {
+          return player.team === team;
+        }).slice(0, Number(state.matchType));
+        state.slots[team] = normalizeSlots([], Number(state.matchType));
+        teamPlayers.forEach(function (player, index) {
+          state.slots[team][index] = player.id;
+        });
+      }
+
+      function clearPitch(showMessage) {
+        state.slots = {
+          home: normalizeSlots([], Number(state.matchType)),
+          away: normalizeSlots([], Number(state.matchType))
+        };
+        selected = null;
+        if (showMessage !== false) statusMessage.textContent = "Saha temizlendi.";
+        renderAdmin();
+      }
+
+      function publish() {
+        syncFromForm();
+        removeInvalidSlotPlayers();
+        savePublished();
+        statusMessage.textContent = "Kadro yerel olarak yayınlandı.";
+        showVisitor(true);
+      }
+
+      function renderVisitor() {
+        var published = loadPublishedLocal();
+        if (published) {
+          state = normalize(published);
+          emptyNotice.classList.remove("is-visible");
+        } else {
+          emptyNotice.classList.add("is-visible");
+        }
+        renderMatchInfo();
+        renderVisitorMainField();
+        renderCandidates();
+        renderDraft();
+      }
+
+      function renderAdmin() {
+        syncForm();
+        renderMatchInfo();
+        renderRoster();
+        renderField(adminField, true);
+        renderCandidates();
+        renderDraft();
+      }
+
+      function renderMatchInfo() {
+        homeNameView.textContent = state.homeName;
+        awayNameView.textContent = state.awayName;
+        adminHomeView.textContent = state.homeName;
+        adminAwayView.textContent = state.awayName;
+        homeInfoView.textContent = "Sol kanal - " + Number(state.matchType) + " oyuncu";
+        awayInfoView.textContent = "Sağ kanal - " + Number(state.matchType) + " oyuncu";
+        homeRosterTitle.textContent = "Oyuncu Havuzu";
+        publishedTimeView.textContent = formatPublishedTime(state.publishedAt);
+        noteView.textContent = state.note || "";
+        voteInfoView.textContent = isVotingOpen() ? "Oylama açık. Her isim soyisim 1 oy kullanabilir." : "Oylama kapandı. Maça 1 saatten az kaldı.";
+        subtitle.textContent = isAdmin ? "Admin paneli" : "Haftalık halı saha kadrosu";
+      }
+
+      function formatPublishedTime(value) {
+        if (!value) return "-";
+        var date = new Date(value);
+        if (Number.isNaN(date.getTime())) return "-";
+        return date.toLocaleString("tr-TR", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      }
+
+      function renderRoster() {
+        homeRoster.innerHTML = "";
+        state.players.forEach(function (player) {
+          var chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "chip";
+          if (selected && selected.id === player.id) chip.classList.add("is-selected");
+          if (isPlaced(player.id)) chip.classList.add("is-placed");
+          chip.innerHTML = escapeHtml(player.name) + "<small>PIN: " + escapeHtml(player.pin || "-") + "</small>";
+          chip.addEventListener("click", function () {
+            selected = { id: player.id, team: player.team };
+            renderAdmin();
+          });
+
+          homeRoster.appendChild(chip);
+        });
+      }
+
+      function renderField(field, editable) {
+        renderLineupOnField(field, state, editable, function (team, index) {
+          handleSlotClick(team, index);
+        });
+      }
+
+      function renderLineupOnField(field, lineup, editable, onSlotClick) {
+        var positions = getPositionsFor(lineup);
+        field.innerHTML = "";
+        renderTeamSlots(field, positions.home, "home", editable, lineup, onSlotClick);
+        renderTeamSlots(field, positions.away, "away", editable, lineup, onSlotClick);
+      }
+
+      function renderTeamSlots(field, positions, team, editable, lineup, onSlotClick) {
+        positions.forEach(function (position, index) {
+          var playerId = lineup.slots[team][index];
+          var player = findPlayerIn(lineup, playerId);
+          var slot = document.createElement("button");
+          slot.type = "button";
+          slot.className = "slot";
+          if (position.role === "KL") slot.classList.add("is-keeper");
+          if (player && player.name.length > 14) slot.classList.add("is-long");
+          if (player && player.name.length > 22) slot.classList.add("is-very-long");
+          if (editable) slot.classList.add("is-clickable");
+          if (!player) slot.classList.add("is-empty");
+          slot.style.left = position.x + "%";
+          slot.style.top = position.y + "%";
+          slot.disabled = !editable;
+          slot.title = player ? player.name : "Boş pozisyon";
+
+          var color = colors[team === "home" ? lineup.homeColor : lineup.awayColor];
+          var number = index + 1;
+          if (field.classList.contains("draft-field") && team === "away") {
+            slot.style.left = Math.min(position.x, 76) + "%";
+          }
+          slot.innerHTML =
+            '<span class="kit" style="background:' + color.bg + ';color:' + color.text + '">' + number + '</span>' +
+            '<span class="name">' + escapeHtml(player ? player.name : "Boş") + '</span>' +
+            '<span class="role">' + escapeHtml(position.role) + '</span>';
+
+          slot.addEventListener("click", function () {
+            if (onSlotClick) onSlotClick(team, index);
+          });
+          field.appendChild(slot);
+        });
+      }
+
+      function handleSlotClick(team, index) {
+        if (!isAdmin) return;
+        var existing = state.slots[team][index];
+        if (existing) {
+          state.slots[team][index] = null;
+          statusMessage.textContent = "Oyuncu sahadan çıkarıldı.";
+          renderAdmin();
+          return;
+        }
+        if (!selected) {
+          statusMessage.textContent = "Önce listeden bir oyuncu seçin.";
+          return;
+        }
+        var player = findPlayer(selected.id);
+        if (!player) return;
+        player.team = team;
+        removePlayerFromSlots(player.id);
+        state.slots[team][index] = player.id;
+        selected = null;
+        statusMessage.textContent = "Oyuncu sahaya yerleşti.";
+        renderAdmin();
+      }
+
+      function getPositions() {
+        return getPositionsFor(state);
+      }
+
+      function getPositionsFor(lineup) {
+        var home = clone(formationSets[lineup.matchType][lineup.formation].home);
+        var away = home.map(function (position) {
+          var mirroredX = 100 - position.x;
+          if (position.role === "KL") {
+            mirroredX = 87;
+          } else if (mirroredX > 82) {
+            mirroredX = 81;
+          } else if (mirroredX > 62) {
+            mirroredX = mirroredX - 2;
+          }
+          return {
+            role: position.role,
+            x: mirroredX,
+            y: position.y
+          };
+        });
+        return { home: home, away: away };
+      }
+
+      function findPlayer(id) {
+        return findPlayerIn(state, id);
+      }
+
+      function findPlayerIn(lineup, id) {
+        return lineup.players.find(function (player) {
+          return player.id === id;
+        });
+      }
+
+      function isPlaced(id) {
+        return state.slots.home.indexOf(id) !== -1 || state.slots.away.indexOf(id) !== -1;
+      }
+
+      function removePlayerFromSlots(id) {
+        ["home", "away"].forEach(function (team) {
+          state.slots[team] = state.slots[team].map(function (slotId) {
+            return slotId === id ? null : slotId;
+          });
+        });
+      }
+
+      function nameKey(name) {
+        return String(name || "")
+          .trim()
+          .toLocaleLowerCase("tr-TR")
+          .replace(/\s+/g, "-")
+          .replace(/[^a-z0-9çğıöşü-]/g, "");
+      }
+
+      function isFullName(name) {
+        return String(name || "").trim().split(/\s+/).length >= 2;
+      }
+
+      function findRegisteredPlayer(name, pin) {
+        var key = nameKey(name);
+        return state.players.find(function (player) {
+          return nameKey(player.name) === key && String(player.pin || "") === String(pin || "").trim();
+        });
+      }
+
+      function validatePlayerAccess(name, pin) {
+        if (!isFullName(name)) return "İsim ve soyisim yazın.";
+        if (!String(pin || "").trim()) return "Oyuncu PIN yazın.";
+        if (!findRegisteredPlayer(name, pin)) return "İsim soyisim veya PIN hatalı.";
+        return "";
+      }
+
+      function isVotingOpen() {
+        if (!state.matchStartAt) return true;
+        var matchTime = new Date(state.matchStartAt).getTime();
+        if (Number.isNaN(matchTime)) return true;
+        return Date.now() < matchTime - 60 * 60 * 1000;
+      }
+
+      function getCandidates() {
+        var list = [{
+          id: "admin",
+          title: "Admin Kadrosu",
+          creatorName: "Admin",
+          lineup: clone(state),
+          createdAt: state.publishedAt || "",
+          isAdminLineup: true
+        }];
+        alternatives.forEach(function (item) {
+          list.push(item);
+        });
+        return list;
+      }
+
+      function voteCount(candidateId) {
+        return votes.filter(function (vote) {
+          return vote.candidateId === candidateId;
+        }).length;
+      }
+
+      function renderCandidates() {
+        if (!candidateList) return;
+        var candidates = getCandidates();
+        var maxVotes = Math.max.apply(null, candidates.map(function (candidate) {
+          return voteCount(candidate.id);
+        }).concat([0]));
+        candidateList.innerHTML = "";
+
+        candidates.forEach(function (candidate) {
+          var row = document.createElement("div");
+          var count = voteCount(candidate.id);
+          row.className = "candidate";
+          if (count > 0 && count === maxVotes) row.classList.add("is-leading");
+
+          var meta = candidate.isAdminLineup ? "Yayınlanan ana kadro" : "Oluşturan: " + candidate.creatorName;
+          row.innerHTML =
+            '<div><h3>' + escapeHtml(candidate.title) + '</h3><p>' + escapeHtml(meta) + '</p></div>' +
+            '<div class="vote-count">' + count + ' oy</div>' +
+            '<div class="actions" style="grid-column:1 / -1;margin-top:0">' +
+            '<button class="btn" type="button" data-vote="' + escapeHtml(candidate.id) + '">Oy Ver</button>' +
+            '<button class="btn" type="button" data-preview="' + escapeHtml(candidate.id) + '">Kadroyu Göster</button>' +
+            '</div>';
+
+          row.querySelector("[data-vote]").addEventListener("click", function () {
+            voteFor(candidate.id);
+          });
+          row.querySelector("[data-preview]").addEventListener("click", function () {
+            renderLineupOnField(visitorField, candidate.lineup, false, null);
+            noteView.textContent = candidate.title + " görüntüleniyor.";
+          });
+          candidateList.appendChild(row);
+        });
+        if (!isAdmin) renderVisitorMainField();
+      }
+
+      function getWinningCandidate() {
+        var candidates = getCandidates();
+        var winner = candidates[0];
+        var winnerVotes = voteCount(winner.id);
+        candidates.forEach(function (candidate) {
+          var count = voteCount(candidate.id);
+          if (count > winnerVotes) {
+            winner = candidate;
+            winnerVotes = count;
+          }
+        });
+        return winner;
+      }
+
+      function renderVisitorMainField() {
+        if (!visitorField) return;
+        if (!isVotingOpen()) {
+          var winner = getWinningCandidate();
+          renderLineupOnField(visitorField, winner.lineup, false, null);
+          noteView.textContent = "Oylama kapandı. Haftalık kadro: " + winner.title + ". " + (winner.lineup.note || "");
+          return;
+        }
+        renderLineupOnField(visitorField, state, false, null);
+        noteView.textContent = state.note || "";
+      }
+
+      function voteFor(candidateId) {
+        if (!isVotingOpen()) {
+          voteStatus.textContent = "Oylama kapalı. Maça 1 saatten az kaldı.";
+          return;
+        }
+        var voterName = voterNameInput.value.trim();
+        var voterPin = voterPinInput.value.trim();
+        var voterError = validatePlayerAccess(voterName, voterPin);
+        if (voterError) {
+          voteStatus.textContent = voterError;
+          return;
+        }
+        var key = nameKey(voterName);
+        if (votes.some(function (vote) { return vote.id === key; })) {
+          voteStatus.textContent = "Bu isimle daha önce oy verilmiş. Oy değişikliği için adminle iletişime geçin.";
+          return;
+        }
+        votes.push({
+          id: key,
+          voterName: voterName,
+          candidateId: candidateId,
+          updatedAt: new Date().toISOString()
+        });
+        saveCommunityLocal();
+        renderCandidates();
+        voteStatus.textContent = "Oyunuz kaydedildi.";
+      }
+
+      function createDraft() {
+        draft = normalize(clone(state));
+        draft.slots = {
+          home: normalizeSlots([], Number(draft.matchType)),
+          away: normalizeSlots([], Number(draft.matchType))
+        };
+        selectedDraft = null;
+        alternativeBuilder.classList.add("is-open");
+        renderDraft();
+      }
+
+      function renderDraft() {
+        if (!draft || !draftField) return;
+        draftHomeTitle.textContent = "Oyuncu Havuzu";
+        renderDraftRoster();
+        draftField.classList.add("draft-field");
+        renderLineupOnField(draftField, draft, true, function (team, index) {
+          handleDraftSlot(team, index);
+        });
+      }
+
+      function renderDraftRoster() {
+        draftHomeRoster.innerHTML = "";
+        draft.players.forEach(function (player) {
+          var chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "chip";
+          if (selectedDraft && selectedDraft.id === player.id) chip.classList.add("is-selected");
+          if (draft.slots.home.indexOf(player.id) !== -1 || draft.slots.away.indexOf(player.id) !== -1) chip.classList.add("is-placed");
+          chip.textContent = player.name;
+          chip.addEventListener("click", function () {
+            selectedDraft = { id: player.id };
+            renderDraft();
+          });
+          draftHomeRoster.appendChild(chip);
+        });
+      }
+
+      function handleDraftSlot(team, index) {
+        var existing = draft.slots[team][index];
+        if (existing) {
+          draft.slots[team][index] = null;
+          renderDraft();
+          return;
+        }
+        if (!selectedDraft) {
+          alternativeStatus.textContent = "Önce oyuncu seçin.";
+          return;
+        }
+        draft.players.forEach(function (player) {
+          if (player.id === selectedDraft.id) player.team = team;
+        });
+        ["home", "away"].forEach(function (side) {
+          draft.slots[side] = draft.slots[side].map(function (id) {
+            return id === selectedDraft.id ? null : id;
+          });
+        });
+        draft.slots[team][index] = selectedDraft.id;
+        selectedDraft = null;
+        alternativeStatus.textContent = "";
+        renderDraft();
+      }
+
+      function submitAlternative() {
+        if (!isVotingOpen()) {
+          alternativeStatus.textContent = "Oylama kapalı. Yeni alternatif kadro eklenemez.";
+          return;
+        }
+        var creatorName = creatorNameInput.value.trim();
+        var creatorPin = creatorPinInput.value.trim();
+        var creatorError = validatePlayerAccess(creatorName, creatorPin);
+        if (creatorError) {
+          alternativeStatus.textContent = creatorError;
+          return;
+        }
+        if (!draft) {
+          alternativeStatus.textContent = "Önce Kadro Oluştur butonuna basın.";
+          return;
+        }
+        var required = Number(draft.matchType);
+        if (draft.slots.home.filter(Boolean).length < required || draft.slots.away.filter(Boolean).length < required) {
+          alternativeStatus.textContent = "Her iki takımdaki tüm pozisyonları doldurun.";
+          return;
+        }
+        var key = nameKey(creatorName);
+        if (alternatives.some(function (item) { return item.id === key; })) {
+          alternativeStatus.textContent = "Bu isimle daha önce alternatif kadro oluşturulmuş. Mevcut kadro değiştirilemez.";
+          return;
+        }
+        alternatives.push({
+          id: key,
+          title: creatorName + " kadrosu",
+          creatorName: creatorName,
+          lineup: clone(draft),
+          createdAt: new Date().toISOString(),
+          isAdminLineup: false
+        });
+        saveCommunityLocal();
+        renderCandidates();
+        alternativeStatus.textContent = "Alternatif kadro oylamaya sunuldu.";
+      }
+
+      function escapeHtml(value) {
+        return String(value)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+
+      function showAdmin() {
+        isAdmin = true;
+        document.body.classList.add("is-admin-view");
+        var published = loadPublishedLocal();
+        state = normalize(published || state);
+        visitorScreen.classList.remove("is-active");
+        adminScreen.classList.add("is-active");
+        emptyNotice.classList.remove("is-visible");
+        adminOpenButton.style.display = "none";
+        visitorButton.style.display = "";
+        selected = null;
+        renderAdmin();
+      }
+
+      function showVisitor(fromPublish) {
+        isAdmin = false;
+        document.body.classList.remove("is-admin-view");
+        adminScreen.classList.remove("is-active");
+        visitorScreen.classList.add("is-active");
+        adminOpenButton.style.display = "";
+        visitorButton.style.display = "none";
+        renderVisitor();
+        if (fromPublish) {
+          emptyNotice.classList.remove("is-visible");
+        }
+      }
+
+      function openLogin() {
+        loginStatus.textContent = "";
+        usernameInput.value = "";
+        passwordInput.value = "";
+        loginModal.classList.add("is-open");
+        setTimeout(function () {
+          usernameInput.focus();
+        }, 50);
+      }
+
+      function closeLogin() {
+        loginModal.classList.remove("is-open");
+      }
+
+      function tryLogin() {
+        if (usernameInput.value.trim() === ADMIN_USER && passwordInput.value === ADMIN_PASSWORD) {
+          closeLogin();
+          showAdmin();
+        } else {
+          loginStatus.textContent = "Kullanıcı adı veya şifre hatalı.";
+        }
+      }
+
+      function loadPublishedIntoAdmin() {
+        var published = loadPublishedLocal();
+        if (!published) {
+          statusMessage.textContent = "Yayınlanmış kadro bulunamadı.";
+          return;
+        }
+        state = normalize(published);
+        selected = null;
+        statusMessage.textContent = "Yayınlanan kadro yüklendi.";
+        renderAdmin();
+      }
+
+      function subscribeCloud() {
+        loadCommunityLocal();
+        renderCandidates();
+      }
+
+      function init() {
+        populateColorSelects();
+        state = normalize(loadPublishedLocal() || state);
+        syncForm();
+        renderVisitor();
+        subscribeCloud();
+
+        setTimeout(function () {
+          splash.classList.add("is-hidden");
+        }, 3000);
+
+        if (new URLSearchParams(window.location.search).get("admin") === "1") {
+          showAdmin();
+        }
+      }
+
+      adminOpenButton.addEventListener("click", function () {
+        if (isAdmin) {
+          showAdmin();
+        } else {
+          openLogin();
+        }
+      });
+
+      visitorButton.addEventListener("click", function () {
+        showVisitor(false);
+      });
+
+      cancelLoginButton.addEventListener("click", closeLogin);
+      loginButton.addEventListener("click", tryLogin);
+      usernameInput.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") passwordInput.focus();
+      });
+      passwordInput.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") tryLogin();
+      });
+
+      loginModal.addEventListener("click", function (event) {
+        if (event.target === loginModal) closeLogin();
+      });
+
+      homeKitToggle.addEventListener("click", function () {
+        homeKitPicker.classList.toggle("is-open");
+        awayKitPicker.classList.remove("is-open");
+      });
+
+      awayKitToggle.addEventListener("click", function () {
+        awayKitPicker.classList.toggle("is-open");
+        homeKitPicker.classList.remove("is-open");
+      });
+
+      [homeNameInput, awayNameInput, homeColorInput, awayColorInput, matchStartInput, noteInput].forEach(function (input) {
+        input.addEventListener("input", function () {
+          syncFromForm();
+          renderAdmin();
+        });
+        input.addEventListener("change", function () {
+          syncFromForm();
+          renderAdmin();
+        });
+      });
+
+      matchTypeInput.addEventListener("change", function () {
+        syncFromForm();
+        renderAdmin();
+      });
+
+      formationInput.addEventListener("change", function () {
+        syncFromForm();
+        renderAdmin();
+      });
+
+      createPlayersButton.addEventListener("click", buildPlayersFromBulk);
+      autoSplitButton.addEventListener("click", autoSplit);
+      clearPitchButton.addEventListener("click", function () {
+        clearPitch(true);
+      });
+      publishButton.addEventListener("click", publish);
+      loadPublishedButton.addEventListener("click", loadPublishedIntoAdmin);
+      openBuilderButton.addEventListener("click", createDraft);
+      submitAlternativeButton.addEventListener("click", submitAlternative);
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") closeLogin();
+        var tag = event.target && event.target.tagName ? event.target.tagName.toLowerCase() : "";
+        var isTyping = tag === "input" || tag === "textarea" || tag === "select" || event.target.isContentEditable;
+        if (!isTyping && !isAdmin && event.key.toLowerCase() === "m" && !loginModal.classList.contains("is-open")) {
+          openLogin();
+        }
+      });
+
+      init();
+    })();
+  </script>
+</body>
+</html>
